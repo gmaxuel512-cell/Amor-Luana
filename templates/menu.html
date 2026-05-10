@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💖 Menu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <audio id="fundo" loop>
+    <source src="/static/fundo.mp3" type="audio/mpeg">
+  </audio>
+  <div id="overlay" style="
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(26,0,16,0.97);z-index:999;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    font-family:'Dancing Script',cursive;">
+    <div style="font-size:3rem;margin-bottom:1rem">💖</div>
+    <h1 style="color:#ff6b9d;font-size:2.5rem;margin-bottom:0.5rem">Olá, {{ usuario }} 🌸</h1>
+    <p style="color:#ffb3cc;margin-bottom:2rem;font-size:1.1rem">
+      Toque para entrar neste espaço especial
+    </p>
+    <button onclick="entrar()" style="
+      background:linear-gradient(135deg,#c2185b,#e91e8c);
+      color:#fff;border:none;border-radius:20px;
+      padding:1rem 2.5rem;font-size:1.3rem;
+      font-family:'Dancing Script',cursive;cursor:pointer;
+      box-shadow:0 4px 20px #e91e8c66;">
+      ✨ Entrar com amor ✨
+    </button>
+  </div>
+  <div class="container" id="conteudo" style="display:none">
+    <br>
+    <h1>{{ usuario }} 🌸</h1>
+    <h2>O que deseja explorar?</h2>
+    <a href="/contador" class="btn">🕐 Contador de Dias</a>
+    <a href="/carta" class="btn">💌 Carta Animada</a>
+    <a href="/jogo" class="btn">💬 Jogo de Perguntas</a>
+    <a href="/musica" class="btn">🎵 Véu e Grinalda 🌹</a>
+    <a href="/sair" class="btn" style="background:linear-gradient(135deg,#444,#666);margin-top:2rem;">🚪 Sair</a>
+  </div>
+  <script>
+    const bg = document.getElementById('bg');
+    const emojis = ['❤️','🌹','💕','💖','🌸','✨','💝','🌺'];
+    for(let i=0;i<20;i++){
+      const s = document.createElement('span');
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = Math.random()*100+'vw';
+      s.style.animationDuration = (6+Math.random()*10)+'s';
+      s.style.animationDelay = (Math.random()*8)+'s';
+      bg.appendChild(s);
+    }
+    function entrar() {
+      document.getElementById('fundo').play();
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('conteudo').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

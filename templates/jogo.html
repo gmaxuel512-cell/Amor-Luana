@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💬 Jogo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <iframe src="https://www.youtube.com/embed/4118vSxbktc?autoplay=1&loop=1&playlist=4118vSxbktc&controls=0" allow="autoplay" style="display:none"></iframe>
+  <div class="container">
+    <br>
+    <h1>💬 Para Luana</h1>
+    <h2>Perguntas do coração</h2>
+    {% if finalizado %}
+    <div class="card finalizado">
+      <h2>💖 Obrigado, Luana!</h2>
+      <p style="color:#ffb3cc;margin-top:1rem;line-height:1.8">
+        Suas respostas foram recebidas com muito carinho.<br>
+        Cada palavra sua é um presente. 🌹
+      </p>
+      <a href="/menu" class="btn">← Voltar ao início</a>
+    </div>
+    {% else %}
+    <form method="POST">
+      {% for q in perguntas %}
+      <div class="card">
+        <p style="color:#ff6b9d;font-size:0.85rem">🌸 Pergunta {{ q.id }} de {{ perguntas|length }}</p>
+        <p style="margin:0.8rem 0;line-height:1.6;color:#ffe0ec">{{ q.texto }}</p>
+        {% if q.tipo == 'fechada' %}
+          {% for val, label in q.alternativas %}
+          <label class="label-alt">
+            <input type="radio" name="q{{ q.id }}" value="{{ val }}"> {{ label }}
+          </label>
+          {% endfor %}
+        {% elif q.tipo == 'aberta' %}
+          <textarea name="q{{ q.id }}" rows="3" placeholder="Escreva aqui..."></textarea>
+        {% elif q.tipo == 'especial' %}
+          <textarea name="q{{ q.id }}" rows="4" placeholder="Sua resposta é o que mais importa... 💌"></textarea>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit">💌 Enviar minhas respostas</button>
+    </form>
+    {% endif %}
+    <a href="/menu" class="btn" style="background:linear-gradient(135deg,#444,#666);margin-top:1rem">← Voltar</a>
+  </div>
+  <script>
+    const bg=document.getElementById('bg');
+    const emojis=['❤️','🌹','💕','💖','🌸','✨'];
+    for(let i=0;i<20;i++){
+      const s=document.createElement('span');
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(6+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*8)+'s';
+      bg.appendChild(s);
+    }
+  </script>
+</body>
+</html>

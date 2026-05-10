@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: linear-gradient(135deg, #1a0010, #3d0030, #1a0010);
+  min-height: 100vh;
+  font-family: 'Lato', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.coracao-bg {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+
+.coracao-bg span {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: flutuar linear infinite;
+  opacity: 0.15;
+}
+
+@keyframes flutuar {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0.25; }
+}
+
+.container {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  color: #ff6b9d;
+  text-align: center;
+  text-shadow: 0 0 20px #ff006688;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: #ffb3cc;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255, 100, 150, 0.3);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(255, 0, 80, 0.1);
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #ff6b9d66;
+  border-radius: 12px;
+  color: #fff;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-family: 'Lato', sans-serif;
+  outline: none;
+  transition: border 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 15px #ff006644;
+}
+
+button, .btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #c2185b, #e91e8c);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  font-family: 'Dancing Script', cursive;
+  cursor: pointer;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px #e91e8c44;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px #e91e8c66;
+}
+
+.erro {
+  color: #ff6b6b;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.label-alt {
+  display: block;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #ff6b9d33;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  margin: 0.4rem 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.label-alt:hover { background: rgba(255,107,157,0.15); }
+
+input[type="radio"] { margin-right: 0.5rem; accent-color: #ff6b9d; }
+
+.contador-box {
+  text-align: center;
+  font-size: 2.2rem;
+  font-family: 'Dancing Script', cursive;
+  color: #ff6b9d;
+  padding: 1rem;
+  text-shadow: 0 0 20px #ff006699;
+}
+
+.sub {
+  text-align: center;
+  color: #ffb3cc99;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.carta-texto {
+  white-space: pre-line;
+  line-height: 2;
+  font-size: 1.05rem;
+  color: #ffe0ec;
+  font-family: 'Lato', sans-serif;
+  border-left: 3px solid #ff6b9d;
+  padding-left: 1.2rem;
+}
+
+#cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #ff6b9d;
+  animation: piscar 0.7s infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.musica-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 100px;
+  margin: 1.5rem 0;
+}
+
+.barra {
+  width: 18px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #ff6b9d, #c2185b);
+  animation: dançar 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px #ff006688;
+}
+
+@keyframes dançar {
+  from { height: 10%; }
+  to   { height: 100%; }
+}
+
+.finalizado {
+  text-align: center;
+  padding: 2rem;
+}
+
+.finalizado h2 {
+  font-size: 2rem;
+  color: #ff6b9d;
+}

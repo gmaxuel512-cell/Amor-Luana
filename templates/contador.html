@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🕐 Contador</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <iframe src="https://www.youtube.com/embed/4118vSxbktc?autoplay=1&loop=1&playlist=4118vSxbktc&controls=0" allow="autoplay" style="display:none"></iframe>
+  <div class="container">
+    <br>
+    <h1>⏳ Nosso Tempo</h1>
+    <h2>Desde o dia em que tudo começou</h2>
+    <div class="card">
+      <div class="contador-box" id="contador">...</div>
+      <p class="sub">❤️ Cada segundo é precioso ❤️</p>
+    </div>
+    <a href="/menu" class="btn">← Voltar</a>
+  </div>
+  <script>
+    const bg = document.getElementById('bg');
+    const emojis = ['❤️','💕','💖','✨'];
+    for(let i=0;i<15;i++){
+      const s=document.createElement('span');
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(6+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*8)+'s';
+      bg.appendChild(s);
+    }
+    const inicio = new Date("{{ data }}");
+    function atualizar() {
+      const agora = new Date();
+      const diff = agora - inicio;
+      const dias = Math.floor(diff / 86400000);
+      const meses = Math.floor(dias / 30);
+      const diasR = dias % 30;
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('contador').innerHTML =
+        `🌹 ${meses} mês(es) e ${diasR} dia(s) 🌹<br>
+         <span style="font-size:1.3rem">
+           ${String(h).padStart(2,'0')}h 
+           ${String(m).padStart(2,'0')}m 
+           ${String(s).padStart(2,'0')}s
+         </span>`;
+    }
+    atualizar();
+    setInterval(atualizar, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💖 Espaço do Amor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <div class="container">
+    <br><br>
+    <h1>💖 Luana 💖</h1>
+    <h2>Um espaço feito só pra você</h2>
+    <div class="card">
+      <p style="text-align:center;color:#ffb3cc;margin-bottom:1.5rem;">
+        🌹 Este lugar é especial e reservado.<br>Digite seu nome para entrar.
+      </p>
+      <form method="POST">
+        <input type="text" name="nome" placeholder="Seu nome completo..." autofocus>
+        <button type="submit">✨ Entrar com amor ✨</button>
+      </form>
+      {% if erro %}
+        <p class="erro">{{ erro }}</p>
+      {% endif %}
+    </div>
+  </div>
+  <script>
+    const bg = document.getElementById('bg');
+    const emojis = ['❤️','🌹','💕','💖','🌸','✨','💝','🌺','💗'];
+    for(let i=0;i<25;i++){
+      const s = document.createElement('span');
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = Math.random()*100+'vw';
+      s.style.animationDuration = (6+Math.random()*10)+'s';
+      s.style.animationDelay = (Math.random()*8)+'s';
+      s.style.fontSize = (1+Math.random()*1.5)+'rem';
+      bg.appendChild(s);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💌 Carta</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <iframe src="https://www.youtube.com/embed/4118vSxbktc?autoplay=1&loop=1&playlist=4118vSxbktc&controls=0" allow="autoplay" style="display:none"></iframe>
+  <div class="container">
+    <br>
+    <h1>💌 Uma Carta</h1>
+    <h2>Do fundo do coração</h2>
+    <div class="card">
+      <div class="carta-texto">
+        <span id="texto"></span><span id="cursor"></span>
+      </div>
+    </div>
+    <a href="/menu" class="btn" id="btnVoltar" style="display:none">← Voltar</a>
+  </div>
+  <script>
+    const bg = document.getElementById('bg');
+    const emojis = ['❤️','🌹','💕','💖','🌸'];
+    for(let i=0;i<18;i++){
+      const s=document.createElement('span');
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(7+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*8)+'s';
+      bg.appendChild(s);
+    }
+    const carta = `{{ carta|safe }}`;
+    const el = document.getElementById('texto');
+    let i = 0;
+    function digitar() {
+      if (i < carta.length) {
+        el.textContent += carta[i];
+        i++;
+        setTimeout(digitar, carta[i] === '\n' ? 200 : 35);
+      } else {
+        document.getElementById('cursor').style.display = 'none';
+        document.getElementById('btnVoltar').style.display = 'block';
+      }
+    }
+    setTimeout(digitar, 800);
+  </script>
+</body>
+</html>

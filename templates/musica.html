@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎵 Véu e Grinalda</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="coracao-bg" id="bg"></div>
+  <div class="container">
+    <br>
+    <h1>🎵 Nossa Música</h1>
+    <h2>Véu e Grinalda 🌹</h2>
+    <div class="card" style="text-align:center">
+      <p style="color:#ffb3cc;margin-bottom:1.5rem;line-height:1.8">
+        🌹 Uma música que diz tudo<br>
+        o que o coração sente.<br><br>
+        <em style="color:#ff6b9d">— de Maxuel, pra Luana 🌹</em>
+      </p>
+      <div class="musica-visual" id="visual"></div>
+      <br>
+      <audio controls style="width:100%;border-radius:12px;margin-top:1rem">
+        <source src="/static/fundo.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+    <a href="/menu" class="btn">← Voltar</a>
+  </div>
+  <script>
+    const bg=document.getElementById('bg');
+    const emojis=['❤️','🌹','💕','💖','🎵','🎶'];
+    for(let i=0;i<18;i++){
+      const s=document.createElement('span');
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(6+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*8)+'s';
+      bg.appendChild(s);
+    }
+    const vis=document.getElementById('visual');
+    for(let i=0;i<16;i++){
+      const b=document.createElement('div');
+      b.className='barra';
+      b.style.animationDuration=(0.3+Math.random()*0.7)+'s';
+      b.style.animationDelay=(Math.random()*0.5)+'s';
+      vis.appendChild(b);
+    }
+  </script>
+</body>
+</html>
