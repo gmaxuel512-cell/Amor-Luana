@@ -5,7 +5,7 @@ from email.mime.text import MIMEText
 app = Flask(__name__)
 app.secret_key = "luana_maxuel_amor_secreto"
 
-USUARIOS = ["maxuel higino", "luana silverio", "luana silvério"]
+USUARIOS = ["maxuel ramos higino", "luana siqueira santos"]
 DATA_ENCONTRO = datetime.datetime(2026, 3, 11)
 
 SEU_EMAIL = "gmaxuel512@gmail.com"
